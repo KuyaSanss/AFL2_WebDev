@@ -1193,6 +1193,13 @@ html:not(.js-anim) .faq__a { grid-template-rows: 1fr; }
 .catalog-table tbody tr { transition: background .2s; }
 .catalog-table tbody tr:hover { background: #fffbea; }
 .catalog-table__name { font-weight: 700; }
+.catalog-table__img { width: 64px; text-align: center; }
+.catalog-table__img img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
 .catalog-table__price { font-weight: 700; color: var(--red); white-space: nowrap; }
 
 .catalog-badge {
