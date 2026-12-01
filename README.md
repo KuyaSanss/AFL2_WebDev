@@ -21,6 +21,39 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Admin Panel
+
+Open `/admin/login` to manage products, categories, gallery photos, FAQs, and testimonials.
+
+Login admin lokal menggunakan username `admin` dan password `tberajaya123`.
+Untuk menggantinya, atur `ADMIN_USERNAME` dan `ADMIN_PASSWORD_HASH` di `.env`.
+Buat hash password baru dengan:
+
+```bash
+php -r "echo password_hash('password-baru', PASSWORD_BCRYPT), PHP_EOL;"
+```
+
+Jalankan migration dan buat tautan storage agar foto barang dapat ditampilkan:
+
+```bash
+php artisan migrate
+php artisan storage:link
+```
+
+Foto barang disimpan pada public storage; foto galeri tetap memakai `public/images/galeri`.
+
+### Bagian kode admin
+
+- `routes/web.php` mencantumkan alamat halaman admin.
+- `app/Http/Controllers/Admin` berisi proses login dan CRUD.
+- `resources/views` berisi halaman admin yang dilihat di browser.
+- `app/Http/Middleware/EnsureAdminAuthenticated.php` membatasi halaman admin setelah login.
+- `database/migrations` berisi perubahan struktur database.
+
+Setiap CRUD memakai urutan yang sama: `index` menampilkan daftar, `create` menampilkan form,
+`store` menyimpan data baru, `edit` menampilkan data lama, `update` menyimpan perubahan, dan
+`destroy` menghapus data.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

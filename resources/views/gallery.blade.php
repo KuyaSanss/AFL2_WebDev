@@ -33,8 +33,7 @@
                 @foreach ($photos as $i => $file)
                     @php
                         $path   = "images/galeri/{$file}";
-                        $exists = file_exists(public_path($path));
-                        $delay  = ($i % 4) * 110;   
+                        $delay  = ($i % 4) * 110;
                     @endphp
 
                     @if ($exists)
@@ -47,12 +46,15 @@
                             </span>
                         </a>
                     @else
-                        <div class="galleryItem galleryItemEmpty" data-animate="zoom-in" data-delay="{{ $delay }}" aria-hidden="true">
+                        <div class="gallery__item gallery__item--empty" data-animate="zoom-in" data-delay="{{ $delay }}" aria-hidden="true">
                             <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
                         </div>
                     @endif
                 @endforeach
             </div>
+            @if (empty($photos))
+                <p class="gallery-empty">Foto galeri akan segera ditambahkan.</p>
+            @endif
         </div>
     </section>
 
