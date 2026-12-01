@@ -4,18 +4,18 @@
 @section('title', ($testimonial ? 'Ubah Testimonial' : 'Tambah Testimonial').' - Admin Era Jaya')
 
 @section('content')
-    <section class="admin-page-heading">
+    <section class="adminPageHeading">
         <div>
-            <p class="admin-eyebrow">MANAJEMEN TOKO</p>
+            <p class="adminEyebrow">MANAJEMEN TOKO</p>
             <h1>{{ $testimonial ? 'Ubah Testimonial' : 'Tambah Testimonial' }}</h1>
             <p>Testimonial aktif akan ditampilkan di halaman depan.</p>
         </div>
-        <a href="{{ route('admin.testimonials.index') }}" class="admin-button admin-button--quiet">← Kembali</a>
+        <a href="{{ route('admin.testimonials.index') }}" class="adminButton adminButtonQuiet">← Kembali</a>
     </section>
 
-    <section class="admin-form-card">
+    <section class="adminFormCard">
         @if ($errors->any())
-            <div class="admin-alert admin-alert--error" role="alert">
+            <div class="adminAlert adminAlertError" role="alert">
                 <strong>Periksa kembali data yang dimasukkan.</strong>
                 <ul>
                     @foreach ($errors->all() as $error)
@@ -25,54 +25,54 @@
             </div>
         @endif
 
-        <form action="{{ $testimonial ? route('admin.testimonials.update', $testimonial) : route('admin.testimonials.store') }}" method="POST" class="admin-form">
+        <form action="{{ $testimonial ? route('admin.testimonials.update', $testimonial) : route('admin.testimonials.store') }}" method="POST" class="adminForm">
             @csrf
             @if ($testimonial)
                 @method('PUT')
             @endif
 
-            <div class="admin-field">
+            <div class="adminField">
                 <label for="name">Nama pelanggan</label>
                 <input id="name" name="name" type="text" value="{{ old('name', $testimonial->name ?? '') }}" required>
-                @error('name') <span class="admin-field-error">{{ $message }}</span> @enderror
+                @error('name') <span class="adminFieldError">{{ $message }}</span> @enderror
             </div>
 
-            <div class="admin-field">
+            <div class="adminField">
                 <label for="role">Keterangan</label>
                 <input id="role" name="role" type="text" value="{{ old('role', $testimonial->role ?? '') }}">
-                @error('role') <span class="admin-field-error">{{ $message }}</span> @enderror
+                @error('role') <span class="adminFieldError">{{ $message }}</span> @enderror
             </div>
 
-            <div class="admin-field">
+            <div class="adminField">
                 <label for="content">Isi testimonial</label>
                 <textarea id="content" name="content" rows="5" required>{{ old('content', $testimonial->content ?? '') }}</textarea>
-                @error('content') <span class="admin-field-error">{{ $message }}</span> @enderror
+                @error('content') <span class="adminFieldError">{{ $message }}</span> @enderror
             </div>
 
-            <div class="admin-field">
+            <div class="adminField">
                 <label for="rating">Rating (1–5)</label>
                 <input id="rating" name="rating" type="number" min="1" max="5" value="{{ old('rating', $testimonial->rating ?? 5) }}" required>
-                @error('rating') <span class="admin-field-error">{{ $message }}</span> @enderror
+                @error('rating') <span class="adminFieldError">{{ $message }}</span> @enderror
             </div>
 
-            <div class="admin-field">
-                <label for="sort_order">Urutan tampil</label>
-                <input id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $testimonial->sort_order ?? 0) }}" required>
-                @error('sort_order') <span class="admin-field-error">{{ $message }}</span> @enderror
+            <div class="adminField">
+                <label for="sortOrder">Urutan tampil</label>
+                <input id="sortOrder" name="sortOrder" type="number" min="0" value="{{ old('sortOrder', $testimonial->sortOrder ?? 0) }}" required>
+                @error('sortOrder') <span class="adminFieldError">{{ $message }}</span> @enderror
             </div>
 
-            <div class="admin-checkbox-field">
-                <input type="hidden" name="is_active" value="0">
+            <div class="adminCheckboxField">
+                <input type="hidden" name="isActive" value="0">
                 <label>
-                    <input type="checkbox" name="is_active" value="1" {{ old('is_active', $testimonial->is_active ?? true) ? 'checked' : '' }}>
+                    <input type="checkbox" name="isActive" value="1" {{ old('isActive', $testimonial->isActive ?? true) ? 'checked' : '' }}>
                     <span>Tampilkan di website</span>
                 </label>
-                @error('is_active') <span class="admin-field-error">{{ $message }}</span> @enderror
+                @error('isActive') <span class="adminFieldError">{{ $message }}</span> @enderror
             </div>
 
-            <div class="admin-form-actions">
-                <button type="submit" class="admin-button admin-button--primary">Simpan</button>
-                <a href="{{ route('admin.testimonials.index') }}" class="admin-button admin-button--quiet">Batal</a>
+            <div class="adminFormActions">
+                <button type="submit" class="adminButton adminButtonPrimary">Simpan</button>
+                <a href="{{ route('admin.testimonials.index') }}" class="adminButton adminButtonQuiet">Batal</a>
             </div>
         </form>
     </section>

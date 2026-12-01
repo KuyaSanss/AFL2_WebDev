@@ -11,11 +11,11 @@ return new class extends Migration
         Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('role')->nullable();          
+            $table->string('role')->nullable();
             $table->text('content');
-            $table->unsignedTinyInteger('rating')->default(5); 
-            $table->boolean('is_active')->default(true);       
-            $table->unsignedInteger('sort_order')->default(0);
+            $table->unsignedTinyInteger('rating')->default(5);
+            $table->boolean('isActive')->default(true);
+            $table->unsignedInteger('sortOrder')->default(0);
             $table->timestamps();
         });
     }

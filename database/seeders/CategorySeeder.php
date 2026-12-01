@@ -33,7 +33,7 @@ class CategorySeeder extends Seeder
         $lainnya = Category::where('name', 'Lainnya')->first();
 
         Barang::query()
-            ->whereNull('category_id')
-            ->update(['category_id' => $lainnya->id]);
+            ->whereNull('categoryId')
+            ->update(['categoryId' => $lainnya->id]);
     }
 }

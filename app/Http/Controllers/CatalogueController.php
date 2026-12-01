@@ -10,19 +10,19 @@ class CatalogueController extends Controller
 {
     public function index(Request $request)
     {
-        $cari     = $request->cari;
-        $urutan   = $request->urutan;
+        $cari = $request->cari;
+        $urutan = $request->urutan;
         $category = $request->category;
 
         // Eager loading: relasi category dimuat sekaligus (menghindari N+1 query)
         $query = Barang::with('category');
 
         if ($cari) {
-            $query->where('name', 'like', '%' . $cari . '%');
+            $query->where('name', 'like', '%'.$cari.'%');
         }
 
         if ($category) {
-            $query->where('category_id', $category);
+            $query->where('categoryId', $category);
         }
 
         if ($urutan == 'termurah') {
@@ -33,7 +33,7 @@ class CatalogueController extends Controller
             $query->orderBy('number', 'asc');
         }
 
-        $barangs    = $query->paginate(50)->withQueryString();
+        $barangs = $query->paginate(50)->withQueryString();
         $categories = Category::orderBy('name')->get();
 
         return view('catalogue', compact('barangs', 'cari', 'urutan', 'category', 'categories'));

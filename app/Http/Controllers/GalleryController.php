@@ -9,20 +9,14 @@ class GalleryController extends Controller
 {
     public function index(): View
     {
-        $directory = config('admin.gallery_path');
         $photos = [];
 
-        if (File::isDirectory($directory)) {
-            foreach (File::files($directory) as $file) {
-                $extension = strtolower($file->getExtension());
-
-                if (in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true)) {
-                    $photos[] = $file->getFilename();
-                }
-            }
+        foreach (File::files(public_path('images/galeri')) as $file) {
+            $photos[] = $file->getFilename();
         }
 
-        sort($photos, SORT_NATURAL | SORT_FLAG_CASE);
+        // SORT_NATURAL: galeri-2 muncul sebelum galeri-10
+        sort($photos, SORT_NATURAL);
 
         return view('gallery', compact('photos'));
     }

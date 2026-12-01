@@ -17,7 +17,7 @@ class FaqController extends Controller
         ]);
         $search = $validated['search'] ?? '';
 
-        $query = Faq::query()->orderBy('sort_order')->orderByDesc('id');
+        $query = Faq::query()->orderBy('sortOrder')->orderByDesc('id');
 
         if ($search !== '') {
             $query->where(function ($query) use ($search): void {
@@ -69,8 +69,8 @@ class FaqController extends Controller
         return [
             'question' => ['required', 'string', 'max:255'],
             'answer' => ['required', 'string', 'max:10000'],
-            'sort_order' => ['required', 'integer', 'min:0'],
-            'is_active' => ['required', 'boolean'],
+            'sortOrder' => ['required', 'integer', 'min:0'],
+            'isActive' => ['required', 'boolean'],
         ];
     }
 }

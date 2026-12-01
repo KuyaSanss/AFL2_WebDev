@@ -17,7 +17,7 @@ class TestimonialController extends Controller
         ]);
         $search = $validated['search'] ?? '';
 
-        $query = Testimonial::query()->orderBy('sort_order')->orderByDesc('id');
+        $query = Testimonial::query()->orderBy('sortOrder')->orderByDesc('id');
 
         if ($search !== '') {
             $query->where(function ($query) use ($search): void {
@@ -71,8 +71,8 @@ class TestimonialController extends Controller
             'role' => ['nullable', 'string', 'max:255'],
             'content' => ['required', 'string', 'max:10000'],
             'rating' => ['required', 'integer', 'between:1,5'],
-            'sort_order' => ['required', 'integer', 'min:0'],
-            'is_active' => ['required', 'boolean'],
+            'sortOrder' => ['required', 'integer', 'min:0'],
+            'isActive' => ['required', 'boolean'],
         ];
     }
 }

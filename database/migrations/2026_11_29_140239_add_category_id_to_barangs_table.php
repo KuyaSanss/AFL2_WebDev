@@ -9,10 +9,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('barangs', function (Blueprint $table) {
-            $table->foreignId('category_id')
+            $table->foreignId('categoryId')
                 ->nullable()
                 ->after('name')
-                ->constrained()
+                ->constrained('categories')
                 ->nullOnDelete();
         });
     }
@@ -20,7 +20,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('barangs', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('category_id');
+            $table->dropConstrainedForeignId('categoryId');
         });
     }
 };

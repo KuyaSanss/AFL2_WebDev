@@ -21,7 +21,7 @@
                             <blockquote class="tCardText">{{ $t->content }}</blockquote>
 
                             <figcaption class="tCardAuthor">
-                                <span class="tCardAvatar" aria-hidden="true">{{ $t->initials }}</span>
+                                <span class="tCardAvatar" aria-hidden="true">{{ $t->initials() }}</span>
                                 <span>
                                     <strong>{{ $t->name }}</strong>
                                     @if ($t->role)
