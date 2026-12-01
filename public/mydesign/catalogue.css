@@ -1,0 +1,225 @@
+.catalogFilter {
+    position: sticky;
+    top: 70px;
+    z-index: 40;
+    padding: 22px 0 16px;
+    background: var(--sand);
+    border-bottom: 3px solid var(--dark);
+}
+
+.catalogFilterForm {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.catalogSearch {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px;
+    height: 56px;
+    background: #fff;
+    border: 2px solid var(--dark);
+}
+
+.catalogSearch input {
+    flex: 1;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 1.05rem;
+    background: transparent;
+}
+
+.catalogSort {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 260px;
+}
+
+.catalogSort label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.catalogSort select {
+    height: 56px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 1.05rem;
+    background: #fff;
+    border: 2px solid var(--dark);
+    cursor: pointer;
+}
+
+.catalogFilterCount {
+    margin-top: 12px;
+    font-size: .9rem;
+}
+
+.catalogSection {
+    padding: 48px 0 90px;
+}
+
+.catalogNote {
+    margin-bottom: 28px;
+    padding: 20px 26px;
+    background: var(--yellow);
+    border-left: 6px solid var(--red);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.catalogTableWrap {
+    overflow-x: auto;
+    background: #fff;
+    border: 3px solid var(--dark);
+}
+
+.catalogTable {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.catalogTable th {
+    padding: 20px 16px;
+    background: var(--dark);
+    color: #fff;
+    font-family: var(--fontDisplay);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: .04em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.catalogTable td {
+    padding: 16px;
+    border-bottom: 1px solid #dcdcdc;
+    font-size: 1rem;
+}
+
+.catalogTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.catalogTable tbody tr {
+    transition: background .2s;
+}
+
+.catalogTable tbody tr:hover {
+    background: #fffbea;
+}
+
+.catalogTableName {
+    font-weight: 700;
+}
+
+.catalogTableImg {
+    width: 64px;
+    text-align: center;
+}
+
+.catalogTableImg img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.catalogTablePrice {
+    font-weight: 700;
+    color: var(--red);
+    white-space: nowrap;
+}
+
+.catalogBadge {
+    display: inline-block;
+    padding: 3px 8px;
+    background: var(--yellow);
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.catalogBadgeEmpty {
+    background: var(--red);
+    color: #fff;
+}
+
+.catalogEmpty {
+    padding: 60px 24px;
+    text-align: center;
+    background: #fff;
+    border: 3px solid var(--dark);
+}
+
+.catalogEmpty h2 {
+    font-family: var(--fontDisplay);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+}
+
+.catalogPagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.catalogPaginationBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 14px;
+    border: 2px solid var(--dark);
+    background: transparent;
+    font-size: 1rem;
+    transition: background .2s;
+}
+
+.catalogPaginationNum {
+    width: 36px;
+    padding: 0;
+}
+
+.catalogPaginationBtn:hover {
+    background: var(--sand);
+}
+
+.catalogPaginationBtn.isActive {
+    background: var(--yellow);
+}
+
+@media (max-width: 768px) {
+    .catalogFilter {
+        position: static;
+    }
+
+    .catalogFilterForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalogSort {
+        width: 100%;
+    }
+
+    .catalogSearch,
+    .catalogSort select {
+        height: 50px;
+    }
+
+    .catalogNote {
+        padding: 16px 18px;
+        font-size: .95rem;
+    }
+}

@@ -6,19 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
         Schema::table('barangs', function (Blueprint $table) {
-            $table->foreignId('category_id')->nullable()->after('id')
-                  ->constrained('categories')->nullOnDelete();
-            $table->string('image')->nullable()->after('hargaJual');
+            $table->string('image')->nullable()->after('name');
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::table('barangs', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('category_id');
             $table->dropColumn('image');
         });
     }

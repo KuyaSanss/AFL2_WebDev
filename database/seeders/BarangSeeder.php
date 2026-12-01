@@ -41,7 +41,7 @@ class BarangSeeder extends Seeder
             'Kebersihan'          => ['SAPU', 'SIKAT', 'TIMBA', 'PARFUM'],
         ];
 
-        $categoryIds = Category::pluck('id', 'nama');
+        $categoryIds = Category::pluck('id', 'name');
 
         $kataKeCategory = [];
         foreach ($aturan as $namaCategory => $daftarKata) {

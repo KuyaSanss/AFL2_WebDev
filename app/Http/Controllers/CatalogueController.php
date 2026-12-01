@@ -34,7 +34,7 @@ class CatalogueController extends Controller
         }
 
         $barangs    = $query->paginate(50)->withQueryString();
-        $categories = Category::orderBy('nama')->get();
+        $categories = Category::orderBy('name')->get();
 
         return view('catalogue', compact('barangs', 'cari', 'urutan', 'category', 'categories'));
     }
