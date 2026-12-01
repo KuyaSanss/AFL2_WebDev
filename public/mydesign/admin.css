@@ -534,6 +534,88 @@
     border-top: 1px solid #eeede6;
 }
 
+.admin-pagination nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font: 400 .82rem var(--font-body);
+}
+
+.admin-pagination svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.admin-pagination nav > div:first-child {
+    display: none;
+}
+
+.admin-pagination nav > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.admin-pagination p {
+    margin: 0;
+    color: #757367;
+    font-size: .78rem;
+}
+
+.admin-pagination p span {
+    font-weight: 700;
+    color: #292820;
+}
+
+.admin-pagination nav > div:last-child > div:last-child > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.admin-pagination a,
+.admin-pagination span[aria-current="page"] > span,
+.admin-pagination span[aria-disabled="true"] > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    color: #4a493f;
+    background: #fff;
+    border: 1px solid #d6d4ca;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .18s, border-color .18s;
+}
+
+.admin-pagination span[aria-current="page"] > span {
+    color: #211d10;
+    background: var(--yellow);
+    border-color: var(--yellow);
+    font-weight: 700;
+}
+
+.admin-pagination a:hover {
+    background: #f4f3eb;
+    border-color: #c2c0b4;
+}
+
+.admin-pagination span[aria-disabled="true"] > span {
+    color: #9a988e;
+    background: #faf9f5;
+    cursor: default;
+}
+
 .admin-form-card {
     max-width: 820px;
     padding: clamp(20px, 4vw, 36px);
@@ -779,6 +861,11 @@
         flex-shrink: 0;
         padding-inline: 10px;
         font-size: .72rem;
+    }
+
+    .admin-pagination nav > div:last-child {
+        justify-content: center;
+        text-align: center;
     }
 
     .admin-login__back {
