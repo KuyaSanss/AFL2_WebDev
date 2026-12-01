@@ -25,18 +25,14 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 Open `/admin/login` to manage products, categories, gallery photos, FAQs, and testimonials.
 
-Login admin lokal menggunakan username `admin` dan password `tberajaya123`.
-Untuk menggantinya, atur `ADMIN_USERNAME` dan `ADMIN_PASSWORD_HASH` di `.env`.
-Buat hash password baru dengan:
-
-```bash
-php -r "echo password_hash('password-baru', PASSWORD_BCRYPT), PHP_EOL;"
-```
+Login admin memakai Laravel Authentication (`Auth::attempt()`) dengan tabel `users`.
+Hanya user dengan kolom `role` = `admin` yang bisa masuk (middleware `auth` + `isAdmin`).
+Akun admin dibuat oleh `DatabaseSeeder`: email `admin@erajaya.test`, password `tberajaya123`.
 
 Jalankan migration dan buat tautan storage agar foto barang dapat ditampilkan:
 
 ```bash
-php artisan migrate
+php artisan migrate:fresh --seed
 php artisan storage:link
 ```
 
@@ -47,7 +43,7 @@ Foto barang disimpan pada public storage; foto galeri tetap memakai `public/imag
 - `routes/web.php` mencantumkan alamat halaman admin.
 - `app/Http/Controllers/Admin` berisi proses login dan CRUD.
 - `resources/views` berisi halaman admin yang dilihat di browser.
-- `app/Http/Middleware/EnsureAdminAuthenticated.php` membatasi halaman admin setelah login.
+- `app/Http/Middleware/IsAdmin.php` (bersama middleware `auth`) membatasi halaman admin hanya untuk user ber-role admin.
 - `database/migrations` berisi perubahan struktur database.
 
 Setiap CRUD memakai urutan yang sama: `index` menampilkan daftar, `create` menampilkan form,

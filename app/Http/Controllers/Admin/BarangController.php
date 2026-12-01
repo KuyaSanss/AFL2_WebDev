@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreBarangRequest;
+use App\Http\Requests\UpdateBarangRequest;
 use App\Models\Barang;
 use App\Models\Category;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class BarangController extends Controller
@@ -43,9 +44,9 @@ class BarangController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreBarangRequest $request): RedirectResponse
     {
-        $validated = $request->validate($this->rules());
+        $validated = $request->validated();
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('products', 'public');
@@ -66,9 +67,9 @@ class BarangController extends Controller
         ]);
     }
 
-    public function update(Request $request, Barang $product): RedirectResponse
+    public function update(UpdateBarangRequest $request, Barang $product): RedirectResponse
     {
-        $validated = $request->validate($this->rules($product));
+        $validated = $request->validated();
         $oldImage = $product->image;
 
         if ($request->hasFile('image')) {
@@ -94,19 +95,5 @@ class BarangController extends Controller
         }
 
         return redirect()->route('admin.products.index')->with('status', 'Barang berhasil dihapus.');
-    }
-
-    private function rules(?Barang $product = null): array
-    {
-        return [
-            'number' => ['required', 'integer', 'min:1', Rule::unique('barangs', 'number')->ignore($product?->getKey())],
-            'code' => ['required', 'string', 'max:255'],
-            'name' => ['required', 'string', 'max:255'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
-            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
-            'stok' => ['required', 'numeric', 'min:0'],
-            'satuan' => ['required', 'string', 'max:255'],
-            'hargaJual' => ['nullable', 'integer', 'min:0'],
-        ];
     }
 }

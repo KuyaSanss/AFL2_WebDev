@@ -122,6 +122,18 @@
     font-weight: 700;
 }
 
+.catalogTableImg {
+    width: 64px;
+    text-align: center;
+}
+
+.catalogTableImg img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
 .catalogTablePrice {
     font-weight: 700;
     color: var(--red);

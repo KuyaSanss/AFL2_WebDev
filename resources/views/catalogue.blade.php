@@ -32,6 +32,18 @@
                 </div>
 
                 <div class="catalogSort">
+                    <label>Kategori</label>
+                    <select name="category" onchange="this.form.submit()">
+                        <option value="">Semua Kategori</option>
+                        @foreach ($categories as $item)
+                            <option value="{{ $item->id }}" {{ $category == $item->id ? 'selected' : '' }}>
+                                {{ $item->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="catalogSort">
                     <label>Urutkan</label>
                     <select name="urutan" onchange="this.form.submit()">
                         <option value="">Tanpa Urutan</option>
@@ -54,14 +66,16 @@
             @if ($barangs->count() == 0)
                 <div class="catalogEmpty">
                     <h2>Produk tidak ditemukan.</h2>
-                    <p>Coba kata kunci lain.</p>
+                    <p>Coba kata kunci atau kategori lain.</p>
                 </div>
             @else
                 <div class="catalogTableWrap">
                     <table class="catalogTable">
                         <thead>
                             <tr>
+                                <th>Gambar</th>
                                 <th>Nama Barang</th>
+                                <th>Kategori</th>
                                 <th>Stok</th>
                                 <th>Satuan</th>
                                 <th>Harga</th>
@@ -70,7 +84,15 @@
                         <tbody>
                             @foreach ($barangs as $barang)
                                 <tr>
+                                    <td class="catalogTableImg">
+                                        @if ($barang->image)
+                                            <img src="{{ asset('storage/' . $barang->image) }}" alt="{{ $barang->name }}">
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
                                     <td class="catalogTableName">{{ $barang->name }}</td>
+                                    <td>{{ $barang->category?->name ?? '-' }}</td>
                                     <td>
                                         @if ($barang->stok > 0)
                                             <span class="catalogBadge">{{ $barang->stok + 0}}</span>

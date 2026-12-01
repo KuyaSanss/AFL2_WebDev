@@ -6,10 +6,6 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('mydesign/gallery.css') }}?v={{ filemtime(public_path('mydesign/gallery.css')) }}">@endpush
 
-@php
-    $photos = array_map(fn ($n) => "galeri-{$n}.jpeg", range(1, 12));
-@endphp
-
 @section('content')
 
     <section class="pageHero">
@@ -32,28 +28,22 @@
             <div class="gallery">
                 @foreach ($photos as $i => $file)
                     @php
-                        $path   = "images/galeri/{$file}";
-                        $delay  = ($i % 4) * 110;
+                        $path  = "images/galeri/{$file}";
+                        $delay = ($i % 4) * 110;
                     @endphp
 
-                    @if ($exists)
-                        <a href="{{ asset($path) }}" class="galleryItem"
-                           data-gallery-item data-animate="zoom-in" data-delay="{{ $delay }}"
-                           aria-label="Perbesar foto {{ $i + 1 }}">
-                            <img src="{{ asset($path) }}" alt="Foto galeri Era Jaya {{ $i + 1 }}" loading="lazy">
-                            <span class="galleryZoom" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
-                            </span>
-                        </a>
-                    @else
-                        <div class="gallery__item gallery__item--empty" data-animate="zoom-in" data-delay="{{ $delay }}" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
-                        </div>
-                    @endif
+                    <a href="{{ asset($path) }}" class="galleryItem"
+                       data-gallery-item data-animate="zoom-in" data-delay="{{ $delay }}"
+                       aria-label="Perbesar foto {{ $i + 1 }}">
+                        <img src="{{ asset($path) }}" alt="Foto galeri Era Jaya {{ $i + 1 }}" loading="lazy">
+                        <span class="galleryZoom" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+                        </span>
+                    </a>
                 @endforeach
             </div>
             @if (empty($photos))
-                <p class="gallery-empty">Foto galeri akan segera ditambahkan.</p>
+                <p class="galleryEmpty">Foto galeri akan segera ditambahkan.</p>
             @endif
         </div>
     </section>

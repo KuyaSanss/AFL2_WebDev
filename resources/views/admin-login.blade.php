@@ -8,41 +8,41 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('mydesign/style.css') }}?v={{ filemtime(public_path('mydesign/style.css')) }}">
+    <link rel="stylesheet" href="{{ asset('mydesign/global.css') }}?v={{ filemtime(public_path('mydesign/global.css')) }}">
     <link rel="stylesheet" href="{{ asset('mydesign/admin.css') }}?v={{ filemtime(public_path('mydesign/admin.css')) }}">
 </head>
-<body class="admin-login-page">
-    <main class="admin-login">
-        <a href="{{ route('home') }}" class="admin-login__back">← Kembali ke website</a>
+<body class="adminLoginPage">
+    <main class="adminLogin">
+        <a href="{{ route('home') }}" class="adminLoginBack">← Kembali ke website</a>
 
-        <section class="admin-login-card">
-            <div class="admin-login-card__brand">
+        <section class="adminLoginCard">
+            <div class="adminLoginCardBrand">
                 <img src="{{ asset('images/Logo.png') }}" alt="">
                 <span>ERA JAYA <small>PANEL ADMIN</small></span>
             </div>
 
-            <p class="admin-eyebrow">SELAMAT DATANG</p>
+            <p class="adminEyebrow">SELAMAT DATANG</p>
             <h1>Login Admin</h1>
-            <p class="admin-login-card__intro">Masuk untuk mengelola konten dan katalog toko.</p>
+            <p class="adminLoginCardIntro">Masuk untuk mengelola konten dan katalog toko.</p>
 
             @if (session('status'))
-                <div class="admin-alert admin-alert--success" role="status">{{ session('status') }}</div>
+                <div class="adminAlert adminAlertSuccess" role="status">{{ session('status') }}</div>
             @endif
             @if ($errors->any())
-                <div class="admin-alert admin-alert--error" role="alert">{{ $errors->first() }}</div>
+                <div class="adminAlert adminAlertError" role="alert">{{ $errors->first() }}</div>
             @endif
 
-            <form action="{{ route('admin.login.store') }}" method="POST" class="admin-form">
+            <form action="{{ route('admin.login.store') }}" method="POST" class="adminForm">
                 @csrf
-                <label for="username">Username</label>
-                <input id="username" name="username" type="text" value="{{ old('username') }}" autocomplete="username" required autofocus>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus>
                 <label for="password">Password</label>
                 <input id="password" name="password" type="password" autocomplete="current-password" required>
-                <button type="submit" class="admin-button admin-button--primary admin-button--wide">Masuk ke Dashboard</button>
+                <button type="submit" class="adminButton adminButtonPrimary adminButtonWide">Masuk ke Dashboard</button>
             </form>
         </section>
 
-        <p class="admin-login__footnote">Akses khusus pengelola Toko Bangunan Era Jaya.</p>
+        <p class="adminLoginFootnote">Akses khusus pengelola Toko Bangunan Era Jaya.</p>
     </main>
 </body>
 </html>

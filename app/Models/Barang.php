@@ -2,16 +2,11 @@
 
 namespace App\Models;
 
-use Database\Factories\BarangFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Barang extends Model
 {
-    /** @use HasFactory<BarangFactory> */
-    use HasFactory;
-
     protected $fillable = [
         'number',
         'code',
@@ -20,11 +15,14 @@ class Barang extends Model
         'satuan',
         'stok',
         'hargaJual',
-        'category_id',
+        'categoryId',
     ];
 
+    /**
+     * Setiap barang milik satu category. Foreign key ditulis eksplisit karena memakai camelCase (categoryId).
+     */
     public function category(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class, 'categoryId');
     }
 }

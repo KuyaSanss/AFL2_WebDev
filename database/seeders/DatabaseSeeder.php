@@ -12,17 +12,19 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Akun admin untuk login ke /admin/login (password otomatis di-hash oleh cast 'hashed' di model User)
+        User::create([
+            'name' => 'Admin Era Jaya',
+            'email' => 'admin@erajaya.test',
+            'password' => 'tberajaya123',
+            'role' => 'admin',
         ]);
 
         $this->call([
-            BarangSeeder::class,
             CategorySeeder::class,
+            BarangSeeder::class,
             FaqSeeder::class,
             TestimonialSeeder::class,
-            TestimoniSeeder::class,
         ]);
     }
 }

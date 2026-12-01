@@ -10,19 +10,19 @@ class Faq extends Model
     protected $fillable = [
         'question',
         'answer',
-        'is_active',
-        'sort_order',
+        'isActive',
+        'sortOrder',
     ];
 
     protected $casts = [
-        'is_active'  => 'boolean',
-        'sort_order' => 'integer',
+        'isActive' => 'boolean',
+        'sortOrder' => 'integer',
     ];
 
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('is_active', true)
-                     ->orderBy('sort_order')
-                     ->orderBy('id');
+        return $query->where('isActive', true)
+            ->orderBy('sortOrder')
+            ->orderBy('id');
     }
 }

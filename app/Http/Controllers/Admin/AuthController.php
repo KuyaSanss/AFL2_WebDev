@@ -5,14 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function showLogin(Request $request): View|RedirectResponse
+    public function showLogin(): View|RedirectResponse
     {
-        if ($request->session()->get('admin_authenticated') === true) {
+        if (Auth::user()?->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }
 
@@ -22,27 +22,35 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
             'password' => ['required', 'string', 'max:255'],
         ]);
 
-        if (
-            $credentials['username'] !== config('admin.username')
-            || ! Hash::check($credentials['password'], config('admin.password_hash'))
-        ) {
+        // Authentication: cocokkan email & password dengan tabel users
+        if (! Auth::attempt($credentials)) {
             return back()
-                ->withErrors(['username' => 'Username atau password tidak sesuai.'])
-                ->onlyInput('username');
+                ->withErrors(['email' => 'Email atau password tidak sesuai.'])
+                ->onlyInput('email');
+        }
+
+        // Authorization: hanya user dengan role admin yang boleh masuk
+        if ($request->user()->role !== 'admin') {
+            Auth::logout();
+
+            return back()
+                ->withErrors(['email' => 'Akun ini tidak memiliki akses admin.'])
+                ->onlyInput('email');
         }
 
         $request->session()->regenerate();
-        $request->session()->put('admin_authenticated', true);
 
         return redirect()->intended(route('admin.dashboard'));
     }
 
     public function logout(Request $request): RedirectResponse
     {
+        Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

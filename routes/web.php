@@ -22,8 +22,8 @@ Route::post('/admin/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')
     ->name('admin.login.store');
 
-// Halaman di dalam grup ini hanya bisa dibuka setelah admin login.
-Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function () {
+// Halaman di dalam grup ini hanya bisa dibuka oleh user yang login ('auth') dan ber-role admin ('isAdmin').
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'isAdmin'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 

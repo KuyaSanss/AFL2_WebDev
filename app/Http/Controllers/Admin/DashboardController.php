@@ -14,20 +14,14 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
-        $galleryPath = config('admin.gallery_path');
         $imageNames = [];
 
-        if (File::isDirectory($galleryPath)) {
-            foreach (File::files($galleryPath) as $image) {
-                $extension = strtolower($image->getExtension());
-
-                if (in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true)) {
-                    $imageNames[] = $image->getFilename();
-                }
-            }
+        foreach (File::files(public_path('images/galeri')) as $image) {
+            $imageNames[] = $image->getFilename();
         }
 
-        sort($imageNames, SORT_NATURAL | SORT_FLAG_CASE);
+        sort($imageNames, SORT_NATURAL);
+
         $barangs = Barang::query()->latest('id')->limit(4)->get(['id', 'name', 'stok']);
         $barangCount = Barang::count();
 
@@ -37,10 +31,10 @@ class DashboardController extends Controller
         $photos = array_slice($imageNames, 0, 4);
         $photoCount = count($imageNames);
 
-        $faqs = Faq::query()->latest('id')->limit(4)->get(['id', 'question', 'is_active']);
+        $faqs = Faq::query()->latest('id')->limit(4)->get(['id', 'question', 'isActive']);
         $faqCount = Faq::count();
 
-        $testimonials = Testimonial::query()->latest('id')->limit(4)->get(['id', 'name', 'is_active']);
+        $testimonials = Testimonial::query()->latest('id')->limit(4)->get(['id', 'name', 'isActive']);
         $testimonialCount = Testimonial::count();
 
         return view('admin-dashboard', [

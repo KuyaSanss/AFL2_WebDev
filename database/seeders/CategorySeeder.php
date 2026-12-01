@@ -13,12 +13,27 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $category = Category::firstOrCreate([
-            'name' => 'Belum dikategorikan',
-        ]);
+        $daftar = [
+            'Cat & Finishing',
+            'Baut, Paku & Sekrup',
+            'Perkakas',
+            'Kunci & Engsel',
+            'Listrik & Lampu',
+            'Pipa & Sambungan',
+            'Kran & Sanitasi',
+            'Kebersihan',
+            'Lainnya',
+        ];
+
+        foreach ($daftar as $name) {
+            Category::firstOrCreate(['name' => $name]);
+        }
+
+        // Barang yang belum punya category dimasukkan ke "Lainnya"
+        $lainnya = Category::where('name', 'Lainnya')->first();
 
         Barang::query()
-            ->whereNull('category_id')
-            ->update(['category_id' => $category->id]);
+            ->whereNull('categoryId')
+            ->update(['categoryId' => $lainnya->id]);
     }
 }

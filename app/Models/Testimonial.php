@@ -12,29 +12,35 @@ class Testimonial extends Model
         'role',
         'content',
         'rating',
-        'is_active',
-        'sort_order',
+        'isActive',
+        'sortOrder',
     ];
 
     protected $casts = [
-        'rating'     => 'integer',
-        'is_active'  => 'boolean',
-        'sort_order' => 'integer',
+        'rating' => 'integer',
+        'isActive' => 'boolean',
+        'sortOrder' => 'integer',
     ];
 
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('is_active', true)
-                     ->orderBy('sort_order')
-                     ->orderByDesc('id');
+        return $query->where('isActive', true)
+            ->orderBy('sortOrder')
+            ->orderByDesc('id');
     }
 
-    public function getInitialsAttribute(): string
+    /**
+     * Inisial untuk avatar, contoh: "Rev Violin" menjadi "RV".
+     */
+    public function initials(): string
     {
-        return collect(explode(' ', trim($this->name)))
-            ->filter()
-            ->take(2)
-            ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
-            ->implode('');
+        $words = explode(' ', trim($this->name));
+        $initials = strtoupper(substr($words[0], 0, 1));
+
+        if (isset($words[1])) {
+            $initials .= strtoupper(substr($words[1], 0, 1));
+        }
+
+        return $initials;
     }
 }
