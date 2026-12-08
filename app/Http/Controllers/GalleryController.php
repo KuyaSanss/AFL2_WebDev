@@ -15,7 +15,6 @@ class GalleryController extends Controller
             $photos[] = $file->getFilename();
         }
 
-        // SORT_NATURAL: galeri-2 muncul sebelum galeri-10
         sort($photos, SORT_NATURAL);
 
         return view('gallery', compact('photos'));

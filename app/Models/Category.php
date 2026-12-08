@@ -12,9 +12,6 @@ class Category extends Model
         'description',
     ];
 
-    /**
-     * Satu category punya banyak barang. Foreign key ditulis eksplisit karena memakai camelCase (categoryId).
-     */
     public function barangs(): HasMany
     {
         return $this->hasMany(Barang::class, 'categoryId');

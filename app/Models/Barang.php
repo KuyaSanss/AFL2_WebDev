@@ -18,9 +18,6 @@ class Barang extends Model
         'categoryId',
     ];
 
-    /**
-     * Setiap barang milik satu category. Foreign key ditulis eksplisit karena memakai camelCase (categoryId).
-     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'categoryId');

@@ -16,7 +16,6 @@ class User extends Authenticatable
         'role',
     ];
 
-    // Kolom yang tidak ikut ditampilkan saat model diubah ke array/JSON
     protected $hidden = [
         'password',
         'remember_token',
