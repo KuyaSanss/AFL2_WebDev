@@ -33,15 +33,6 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
-        // Authorization: hanya user dengan role admin yang boleh masuk
-        if ($request->user()->role !== 'admin') {
-            Auth::logout();
-
-            return back()
-                ->withErrors(['email' => 'Akun ini tidak memiliki akses admin.'])
-                ->onlyInput('email');
-        }
-
         $request->session()->regenerate();
 
         return redirect()->intended(route('admin.dashboard'));
