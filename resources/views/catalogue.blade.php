@@ -75,9 +75,8 @@
                             <tr>
                                 <th>Gambar</th>
                                 <th>Nama Barang</th>
-                                <th>Kategori</th>
+                                <th class="kategori">Kategori</th>
                                 <th>Stok</th>
-                                <th>Satuan</th>
                                 <th>Harga</th>
                             </tr>
                         </thead>
@@ -95,12 +94,11 @@
                                     <td>{{ $barang->category?->name ?? '-' }}</td>
                                     <td>
                                         @if ($barang->stok > 0)
-                                            <span class="catalogBadge">{{ $barang->stok + 0}}</span>
+                                            <span class="catalogBadge">{{ $barang->stok + 0 }} {{ strtolower($barang->satuan) }}</span>
                                         @else
                                             <span class="catalogBadge catalogBadgeEmpty">Habis</span>
                                         @endif
                                     </td>
-                                    <td>{{ strtolower($barang->satuan) }}</td>
                                     <td class="catalogTablePrice">
                                         @if ($barang->hargaJual)
                                             Rp {{ number_format($barang->hargaJual, 0, ',', '.') }}

@@ -12,7 +12,7 @@ class AuthController extends Controller
 {
     public function showLogin(): View|RedirectResponse
     {
-        if (Auth::user()?->role === 'admin') {
+        if (Auth::check()) {
             return redirect()->route('admin.dashboard');
         }
 
@@ -26,19 +26,9 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'max:255'],
         ]);
 
-        // Authentication: cocokkan email & password dengan tabel users
         if (! Auth::attempt($credentials)) {
             return back()
                 ->withErrors(['email' => 'Email atau password tidak sesuai.'])
-                ->onlyInput('email');
-        }
-
-        // Authorization: hanya user dengan role admin yang boleh masuk
-        if ($request->user()->role !== 'admin') {
-            Auth::logout();
-
-            return back()
-                ->withErrors(['email' => 'Akun ini tidak memiliki akses admin.'])
                 ->onlyInput('email');
         }
 

@@ -9,9 +9,6 @@ class ExampleTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
-    /**
-     * A basic test example.
-     */
     public function testTheApplicationReturnsASuccessfulResponse(): void
     {
         $response = $this->get('/');

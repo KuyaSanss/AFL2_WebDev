@@ -12,7 +12,6 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // Akun admin untuk login ke /admin/login (password otomatis di-hash oleh cast 'hashed' di model User)
         User::create([
             'name' => 'Admin Era Jaya',
             'email' => 'admin@erajaya.test',

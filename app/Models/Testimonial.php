@@ -29,9 +29,6 @@ class Testimonial extends Model
             ->orderByDesc('id');
     }
 
-    /**
-     * Inisial untuk avatar, contoh: "Rev Violin" menjadi "RV".
-     */
     public function initials(): string
     {
         $words = explode(' ', trim($this->name));

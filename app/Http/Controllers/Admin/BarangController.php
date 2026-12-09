@@ -30,7 +30,7 @@ class BarangController extends Controller
             });
         }
 
-        $barangs = $query->paginate(10)->withQueryString();
+        $barangs = $query->paginate(30)->withQueryString();
 
         return view('admin-products', compact('barangs', 'search'));
     }
@@ -74,6 +74,8 @@ class BarangController extends Controller
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('products', 'public');
+        } else {
+            unset($validated['image']);
         }
 
         $product->update($validated);

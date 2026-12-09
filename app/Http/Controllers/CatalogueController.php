@@ -14,7 +14,6 @@ class CatalogueController extends Controller
         $urutan = $request->urutan;
         $category = $request->category;
 
-        // Eager loading: relasi category dimuat sekaligus (menghindari N+1 query)
         $query = Barang::with('category');
 
         if ($cari) {
@@ -34,7 +33,7 @@ class CatalogueController extends Controller
         }
 
         $barangs = $query->paginate(50)->withQueryString();
-        $categories = Category::orderBy('name')->get();
+        $categories = Category::get();
 
         return view('catalogue', compact('barangs', 'cari', 'urutan', 'category', 'categories'));
     }

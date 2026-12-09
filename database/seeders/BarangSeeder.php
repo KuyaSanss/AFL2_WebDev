@@ -29,7 +29,6 @@ class BarangSeeder extends Seeder
             $hargaJual[$nama] = $baris[9];
         }
 
-        // Kata pertama nama barang -> nama category
         $aturan = [
             'Cat & Finishing' => ['CAT', 'KUAS', 'AMPLAS', 'PELITUR', 'DEMPUL'],
             'Baut, Paku & Sekrup' => ['BAUT', 'SEKRUP', 'PAKU', 'MUR', 'RIVET'],

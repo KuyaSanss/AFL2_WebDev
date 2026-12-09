@@ -8,13 +8,9 @@ class StoreBarangRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // Akses sudah dibatasi oleh middleware 'auth' + 'isAdmin' di route
         return true;
     }
 
-    /**
-     * @return array<string, array<int, mixed>>
-     */
     public function rules(): array
     {
         return [

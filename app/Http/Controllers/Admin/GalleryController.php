@@ -18,7 +18,6 @@ class GalleryController extends Controller
             $photos[] = $file->getFilename();
         }
 
-        // SORT_NATURAL: galeri-2 muncul sebelum galeri-10
         sort($photos, SORT_NATURAL);
 
         return view('admin-gallery', compact('photos'));
@@ -58,7 +57,6 @@ class GalleryController extends Controller
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
-        // Simpan foto baru, lalu hapus foto lama
         $filename = 'galeri-'.time().'.'.$request->file('image')->extension();
         $request->file('image')->move(public_path('images/galeri'), $filename);
         File::delete(public_path('images/galeri/'.$oldFilename));
@@ -77,7 +75,6 @@ class GalleryController extends Controller
 
     private function findPhoto(string $gallery): string
     {
-        // basename() membuang nama folder, jadi hanya file di dalam folder galeri yang bisa dipakai
         $filename = basename($gallery);
 
         if (! File::exists(public_path('images/galeri/'.$filename))) {
